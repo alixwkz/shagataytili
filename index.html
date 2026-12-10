@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Шағатай үйрену</title>
+<meta name="claude:search" content="Шағатай тілінің сөздерін үйренуге арналған қазақша сөздік квиз: 100 ең жиі сөз және 1–2 сынып мектеп сөздігі. Шағатайша сөзді араб әрпімен және транслитерациясымен көріп, қазақша мағынасын таңдайсыз немесе жазасыз, не керісінше. Ақшыл фонда көкшіл-жасыл түсті, карточкалы, таза интерфейс; сөз тізімдерінің кестелері бар. Chagatai vocabulary flashcard quiz in Kazakh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..800;1,400..600&family=Roboto:wght@400;500;600;700&family=Vazirmatn:wght@400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тыныш, оқу кітабындай, түпнұсқа квиз сайтының үлгісімен
+   IDEA: сөз карточкасы — оқушының флеш-картасы
+   PICTURE: ортадағы үлкен шағатай сөзі бар карточка және төрт жауап
+   COLOUR and TYPE: #f6f8f8 фон, #3e6670 көкшіл-жасыл, алтын акцент; Alegreya + Roboto + Vazirmatn
+   LAYOUT: бір орталық баған 788px, жоғарыда бренд жолағы, төменде футер */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8f8,#1d2326);--raised:light-dark(#fff,#262d31);--field:light-dark(#fff,#171c1f);
+--ink:light-dark(#1f2528,#f4f6f6);--text:light-dark(#1f2528,#e8ecec);--dim:light-dark(#5b6468,#a9b4b6);
+--accent:light-dark(#3e6670,#87a7ac);--accent-h:light-dark(#33555e,#9cb9bd);--accent-dim:light-dark(#87a7ac,#4f6f75);
+--on-accent:light-dark(#fff,#13181b);--title:light-dark(#3e6670,#a9c4c8);
+--good:light-dark(#677a67,#8fa48f);--good-t:light-dark(#4e604f,#a8bea8);--good-bg:light-dark(#e5eae5,#2a332c);
+--gold:#e7b97f;--gold-t:light-dark(#8a5a12,#efc995);
+--red:light-dark(#b5584a,#d07a6b);--red-t:light-dark(#9a3f31,#eba89c);--red-bg:light-dark(#f6e9e6,#3a2a27);
+--sel:light-dark(#e3e9ea,#2f3a3e);--line:light-dark(#1f25281c,#e8ecec1f);--shadow:light-dark(#1f252814,#0006);
+--fa:"Vazirmatn","Noto Naskh Arabic",Tahoma,sans-serif;--sans:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Alegreya",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 var(--sans);overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[lang=chg]{font-family:var(--fa)}
+.topbar{border-bottom:1px solid var(--line);background:var(--bg)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand svg{flex:none}
+.brand-name{font:600 24px/1 var(--serif);color:var(--title);white-space:nowrap}
+.brand-rule{width:2px;height:30px;background:var(--gold)}
+.brand-tag{font:500 12px/1.25 var(--sans);color:var(--dim);letter-spacing:.02em}
+.icon-btn{width:44px;height:44px;border-radius:10px;border:0;background:none;display:grid;place-items:center;color:var(--dim)}
+.icon-btn:hover{background:var(--sel)}
+.wrap{width:100%;max-width:820px;margin:0 auto;padding:28px 16px 32px;flex:1}
+.wrap.narrow{max-width:720px}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--accent);text-decoration:none;background:none;border:0;padding:6px 0;min-height:32px}
+.back:hover{text-decoration:underline}
+h1{font:700 34px/1.15 var(--fa);color:var(--title);margin:8px 0 4px}
+h1.lt{font-family:var(--serif);font-size:32px;text-wrap:balance}
+.sub{font:italic 15px/1.4 var(--serif);color:var(--dim);margin:0 0 20px}
+.note{text-align:center;color:var(--dim);font-size:13.5px;margin:0 0 22px}
+h2{font:600 17px/1.3 var(--sans);color:var(--ink);margin:26px 0 10px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:22px 16px;text-align:center;transition:background .15s,border-color .15s;min-height:100px}
+.card:hover{border-color:var(--accent-dim)}
+.card[aria-pressed=true]{background:var(--sel);border:2px solid var(--accent);padding:21px 15px}
+.card-t{font:400 20px/1.3 var(--serif);color:var(--ink)}
+.card-t b{font-weight:700;color:var(--gold-t);margin-inline-end:6px}
+.card-t .ar{font:700 20px var(--fa)}
+.card-t .arr{color:var(--accent);margin:0 8px}
+.card-d{font-size:12.5px;color:var(--dim);margin-top:6px}
+.reads{text-align:center;font-size:13.5px;color:var(--dim);margin:10px 0 0}
+.summary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:light-dark(#eef1f1,#22292c);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 18px;margin-top:28px;color:var(--dim);font-size:14px}
+.btn2{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--raised);font-weight:600;font-size:14px;color:var(--ink)}
+.btn2:hover{border-color:var(--accent-dim)}
+.custom{background:var(--raised);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:6px 18px 18px;margin-top:-6px}
+.custom h3{font:600 14px var(--sans);margin:16px 0 8px;color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--raised);font-size:14px}
+.chip small{color:var(--dim);margin-inline-start:4px}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.chip[aria-pressed=true] small{color:inherit;opacity:.8}
+.help{font-size:13px;color:var(--dim);margin:8px 0 0}
+.hint{color:var(--dim);font-size:14px;margin:14px 0 0}
+.resume{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--gold);background:light-dark(#fbf5ec,#2c2a24);border-radius:12px;padding:10px 14px;margin:0 0 18px;font-size:14px}
+.primary{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:10px;background:var(--accent);color:var(--on-accent);font:600 16px var(--sans);margin-top:26px;text-decoration:none}
+.primary:hover{background:var(--accent-h)}
+.primary.inline{display:inline-flex;width:auto;padding:0 22px;min-height:46px;margin:0}
+.bar{display:flex;align-items:center;gap:12px;font-size:12.5px;color:var(--dim);margin:16px 0 20px}
+.track{flex:1;height:5px;border-radius:5px;background:var(--line);overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,var(--accent-dim),var(--accent));transition:width .3s}
+.qcard{position:relative;background:linear-gradient(160deg,var(--raised),light-dark(#f1f4f4,#232a2e));border:1px solid var(--accent-dim);border-radius:16px;box-shadow:0 10px 30px var(--shadow);padding:16px 18px 40px;text-align:center}
+.tags{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tags span{display:inline-block;font-size:11.5px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin-inline-end:4px;background:var(--raised)}
+.tags .pos{border-color:var(--accent-dim)}
+.qword{font:700 clamp(40px,9vw,58px)/1.5 var(--fa);color:var(--ink);margin:22px 0 0;overflow-wrap:anywhere}
+.qword.lt{font:500 clamp(30px,7vw,42px)/1.3 var(--serif)}
+.qtr{font-size:19px;color:var(--accent);margin-top:4px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.opt{display:flex;align-items:center;gap:12px;text-align:start;min-height:62px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--raised);font:400 17px/1.3 var(--serif)}
+.opt:hover:not(:disabled){border-color:var(--accent-dim)}
+.opt:disabled{cursor:default}
+.opt .k{flex:none;display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--line);border-radius:5px;font:12px var(--sans);color:var(--dim)}
+.opt .ar{font:600 22px/1.4 var(--fa)}
+.opt .ot{display:block;font:13px var(--sans);color:var(--accent)}
+.opt.ok{background:var(--good-bg);border-color:var(--good)}
+.opt.bad{background:var(--red-bg);border-color:var(--red)}
+.opt.dim{opacity:.55}
+.ghost{display:block;margin:14px auto 0;background:none;border:0;color:var(--accent);font-size:14px;min-height:40px;padding:0 12px}
+.ghost:hover{text-decoration:underline}
+.typ{display:flex;gap:10px;margin-top:20px}
+.typ input{flex:1;font:400 19px var(--serif);min-height:54px;padding:0 16px;border-radius:10px;border:1px solid var(--accent-dim);background:var(--field);color:var(--ink)}
+.typ input.ar{font-family:var(--fa);direction:rtl}
+.typ input.okk{border-color:var(--good);background:var(--good-bg)}.typ input.badd{border-color:var(--red);background:var(--red-bg)}
+.typ .primary{margin:0;width:auto;padding:0 22px;min-height:54px}
+.fb{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:light-dark(#eceff0,#242b2e)}
+.fb.good{border-color:var(--good)}.fb.bad{border-color:var(--red)}
+.fb-h{font-weight:700;font-size:15px}
+.fb.good .fb-h{color:var(--good-t)}.fb.bad .fb-h{color:var(--red-t)}
+.fb-w{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.fb-w .ar{font:700 26px var(--fa);color:var(--ink)}
+.fb-w .t{color:var(--accent);font-size:16px}
+.fb-w .m{font:18px var(--serif)}
+.fb-you{font-size:13.5px;color:var(--dim)}
+.fb-row{display:flex;justify-content:flex-end;margin-top:8px}
+.next{min-height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:15px;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gold)}
+.next:hover{background:var(--accent-h)}
+.keys{text-align:center;font-size:12.5px;color:var(--dim);margin-top:14px}
+kbd{display:inline-block;font:11px var(--sans);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 6px;background:var(--raised);color:var(--ink)}
+.res{text-align:center;background:var(--raised);border:1px solid var(--line);border-radius:16px;padding:30px 20px;box-shadow:0 10px 30px var(--shadow)}
+.big{font:700 clamp(56px,12vw,80px)/1 var(--serif);color:var(--title)}
+.big small{font-size:.45em;color:var(--dim)}
+.res p{margin:10px 0 0;color:var(--dim)}
+.res-acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+table{width:100%;border-collapse:collapse;background:var(--raised);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th{text-align:start;font:600 12.5px var(--sans);color:var(--dim);padding:10px 14px;border-bottom:1px solid var(--line);background:light-dark(#eef1f1,#22292c)}
+td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:middle;font:16px/1.4 var(--serif)}
+tr:last-child td{border-bottom:0}
+td.w{font:600 21px/1.5 var(--fa);color:var(--ink)}
+td.t{font:15px var(--sans);color:var(--accent)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:6px 0 4px}
+footer{border-top:1px solid var(--line);max-width:788px;width:calc(100% - 32px);margin:0 auto;padding:18px 0 26px;text-align:center;font:14px var(--serif);color:var(--dim)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:no-preference){.qcard.new{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+@media(max-width:600px){.cards,.opts{grid-template-columns:minmax(0,1fr)}.brand-rule,.brand-tag{display:none}h1{font-size:30px}.typ{flex-direction:column}.typ .primary{width:100%}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font:12.5px var(--sans);color:var(--dim);white-space:normal}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+ <a class="brand" href="#" aria-label="Шағатай үйрену — басты бет">
+  <svg width="44" height="40" viewBox="0 0 44 40" aria-hidden="true"><rect x="1" y="1" width="42" height="38" rx="9" fill="#3e6670"/><path d="M7 29c5-3 10-3 15 0 5-3 10-3 15 0v4c-5-3-10-3-15 0-5-3-10-3-15 0z" fill="#e7b97f"/><text x="22" y="24" text-anchor="middle" font-family="Vazirmatn,Tahoma" font-weight="700" font-size="19" fill="#fff">چ</text></svg>
+  <span class="brand-name">Шағатай үйрену</span>
+  <span class="brand-rule" aria-hidden="true"></span>
+  <span class="brand-tag">сөздік<br>квиздер</span>
+ </a>
+ <button class="icon-btn" id="theme" type="button" aria-label="Түнгі / күндізгі режим"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="M17 3v2M16 4h2M20.5 7.5v1.5M19.8 8.2h1.5"/></svg></button>
+</div></header>
+<main class="wrap" id="app"><p>Жүктелуде…</p></main>
+<footer>Шағатай үйрену, 2026 · Сөздер: <a href="https://en.wiktionary.org/wiki/Category:Chagatai_language">Wiktionary</a> (CC BY-SA)</footer>
+<div class="sr" aria-live="polite" id="live"></div>
+<script>
+{
+const DATA={"words":[{"c":"Есімдіктер","w":[["من","män","мен","Есімдік"],["سن","sän","сен","Есімдік"],["سیز","siz","сіз","Есімдік"],["سیزلار","sizlär","сіздер","Есімдік"],["اول","ol","ол (ер адам)","Есімдік"],["اول","ol","ол (әйел)","Есімдік"],["بیز","biz","біз","Есімдік"],["اولار / الار","ular / alar","олар","Есімдік"]]},{"c":"Сын есімдер","w":[["اولوغ","uluġ","үлкен","Сын есім"],["کچیک","kičik","кішкентай","Сын есім"],["ایلدام","ıldam","жылдам","Сын есім"],["ایسیغ","ısıġ","ыстық","Сын есім"],["تونگ","tong","суық","Сын есім"],["کوپ / اوکوش","köp / üküš","көп","Сын есім"],["کوپ / اوکوش","köp / üküš","көп / мол","Сын есім"],["قلیل","qalīl","аз","Сын есім"]]},{"c":"Негізгі сөздер","w":[["سو / آب","su / āb","су","Зат есім"],["نان","nān","нан","Зат есім"],["ازوق","azuq","тамақ","Зат есім"],["اوى","öy","үй","Зат есім"],["کتاب","kitāb","кітап","Зат есім"],["چای","čay","шай","Зат есім"],["گوشت","gošt","ет","Зат есім"],["يول","yol","жол","Зат есім"],["بزار","bazār","базар","Зат есім"],["توز","tuz","тұз","Зат есім"]]},{"c":"Уақыт","w":[["کون","kün","күн","Зат есім"]]},{"c":"Табиғат","w":[["کون / قویاش / آفتاب","kün / quyaš / āftāb","күн","Зат есім"],["آفتاب","āftāb","күн сәулесі / жылу","Зат есім"],["کوک / آسمان","kök / āsmān","аспан","Зат есім"],["توفراق","tofraq","жер / топырақ","Зат есім"],["تینگیز","tengiz","теңіз","Зат есім"],["تاغ","taġ","тау","Зат есім"],["اوت","ot","от","Зат есім"],["اوت","ōt","шөп","Зат есім"],["سو","su","өзен","Зат есім"],["بولوت","bulut","бұлт","Зат есім"],["قار","qar","қар","Зат есім"],["شمال","šemal","жел","Зат есім"]]},{"c":"Сандар","w":[["بیر","bir","бір","Сан есім"],["ایکی","ikki","екі","Сан есім"],["اوچ","üç","үш","Сан есім"],["تورت","tört","төрт","Сан есім"],["بیش","beş","бес","Сан есім"],["توقوز","toquz","тоғыз","Сан есім"],["اون","on","он","Сан есім"]]},{"c":"Түстер","w":[["قیزیل","qızıl","қызыл","Сын есім"],["کوک","kök","көк","Сын есім"],["یاشیل / کوک","yašıl / kök","жасыл","Сын есім"],["اق","aq","ақ","Сын есім"]]},{"c":"Адамдар","w":[["دوست","dost","дос","Зат есім"],["اچه","äčä","ана","Зат есім"],["اینی","ini","аға / іні","Зат есім"],["اپا","apa","әпке / сіңлі","Зат есім"],["بلا","bala","бала","Зат есім"],["ایر / کشی","er / kiši","ер адам","Зат есім"],["خاتون","xatun","әйел","Зат есім"],["کشی / آدم","kiši / ādam","адам","Зат есім"]]},{"c":"Жануарлар","w":[["جانور / حیوان","jānwar / haywan","жануар","Зат есім"],["ایت","it","ит","Зат есім"],["آط","aṭ","ат","Зат есім"],["قوی","qoy","қой","Зат есім"],["اینک","inäk","сиыр","Зат есім"],["قوش","quş","құс","Зат есім"]]},{"c":"Етістіктер","w":[["کیلماک","kelmäk","келу","Етістік"],["ایچماک","ičmäk","ішу","Етістік"],["کورماک","körmäk","көру","Етістік"],["کورماک / باقماق","körmäk / baqmaq","көру / қарау","Етістік"],["بیتماک","bitmäk","жазу","Етістік"],["بیرماک","bermäk","беру","Етістік"],["قیلماق / ایتماک","qılmaq / etmäk","істеу","Етістік"],["یاساماق / ایلاماک","yasamaq / äylämäk","жасау","Етістік"]]},{"c":"Дене мүшелері","w":[["کونکول","köŋül","жүрек","Зат есім"],["آغز","aġız","ауыз","Зат есім"]]},{"c":"Тағам","w":[["سوت","süt","сүт","Зат есім"]]},{"c":"Тұрмыс","w":[["پول / یارماق","pul / yarmaq","ақша","Зат есім"]]}],"school":[{"c":"1-сынып","w":[["اچه","äčä","ана","Зат есім"],["ایر / کشی","er / kiši","ер адам","Зат есім"],["خاتون","xatun","әйел","Зат есім"],["بلا","bala","бала","Зат есім"],["دوست","dost","дос","Зат есім"],["قوم","qävm","халық","Зат есім"],["آغز","aġız","ауыз","Зат есім"],["ساچ","sač","шаш","Зат есім"],["یوز / چهره","yüz / čehrä","бет","Зат есім"],["سو / آب","su / āb","су","Зат есім"],["نان","nān","нан","Зат есім"],["سوت","süt","сүт","Зат есім"],["ازوق","azuq","тамақ","Зат есім"],["گورونج / توتورغان","gürünj / tuturġan","күріш","Зат есім"],["شوربا","šōrbā","сорпа","Зат есім"],["گوشت","gošt","ет","Зат есім"],["چای","čay","шай","Зат есім"],["قند","qand","қант","Зат есім"],["اوى","öy","үй","Зат есім"],["اوى","öy","бөлме","Зат есім"],["توستوغان","tostuġan","кесе","Зат есім"],["قاشوق","qašuq","қасық","Зат есім"],["پیچاق","pıčaq","пышақ","Зат есім"],["کلید","kilīd","кілт","Зат есім"],["کتاب","kitāb","кітап","Зат есім"],["سوز","söz","сөз","Зат есім"],["جانور / حیوان","jānwar / haywan","жануар","Зат есім"],["ایت","it","ит","Зат есім"],["قوش","quş","құс","Зат есім"],["آط","aṭ","ат","Зат есім"],["اینک","inäk","сиыр","Зат есім"],["قوی","qoy","қой","Зат есім"],["ارسلان / اسد","arslan / asad","арыстан","Зат есім"],["ییلان","yılan","жылан","Зат есім"],["قوش","quş","көбелек","Зат есім"],["یولبارس","yolbars","жолбарыс","Зат есім"],["ایشاک","ešäk","есек","Зат есім"],["اوت","ōt","шөп","Зат есім"],["کون / قویاش / آفتاب","kün / quyaš / āftāb","күн","Зат есім"],["یولدوز","yulduz","жұлдыз","Зат есім"],["کوک / آسمان","kök / āsmān","аспан","Зат есім"],["بولوت","bulut","бұлт","Зат есім"],["تینگیز","tengiz","теңіз","Зат есім"],["تاغ","taġ","тау","Зат есім"],["اوت","ot","от","Зат есім"],["قار","qar","қар","Зат есім"],["شمال","šemal","жел","Зат есім"],["کون","kün","күн","Зат есім"],["ایمدی","emdi","қазір","Үстеу"],["بیر","bir","бір","Сан есім"],["ایکی","ikki","екі","Сан есім"],["اوچ","üç","үш","Сан есім"],["تورت","tört","төрт","Сан есім"],["بیش","beş","бес","Сан есім"],["توقوز","toquz","тоғыз","Сан есім"],["اون","on","он","Сан есім"],["قیزیل","qızıl","қызыл","Сын есім"],["کوک","kök","көк","Сын есім"],["یاشیل / کوک","yašıl / kök","жасыл","Сын есім"],["اق","aq","ақ","Сын есім"],["ایچماک","ičmäk","ішу","Етістік"],["کیلماک","kelmäk","келу","Етістік"],["کورماک","körmäk","көру","Етістік"],["یوکورماک","yügürmäk","жүгіру","Етістік"],["یورمک","yörümäk","жүру","Етістік"],["بیتماک","bitmäk","жазу","Етістік"],["اچماق","ačmaq","ашу","Етістік"],["کورکان‌ساماک","körgänsämäk","қалау","Етістік"],["بیرماک","bermäk","беру","Етістік"],["باقماق / قاراماق","baqmaq / qaramaq","қарау","Етістік"],["یوماق","yumaq","жуу","Етістік"],["ییغلاماق","yıġlamaq","жылау","Етістік"],["یاساماق / ایلاماک","yasamaq / äylämäk","жасау","Етістік"],["تاپماق / بولماق","tapmaq / bulmaq","табу","Етістік"],["سالماق","salmaq","қою","Етістік"],["اولوغ","uluġ","үлкен","Сын есім"],["ایسیغ","ısıġ","ыстық","Сын есім"],["تونگ","tong","суық","Сын есім"],["ایلدام","ıldam","жылдам","Сын есім"],["اچ","ač","аш","Сын есім"],["یوقاری","yuqarı","жоғары","Үстеу"],["من","män","мен","Есімдік"],["سن","sän","сен / сіз","Есімдік"],["بیز","biz","біз","Есімдік"],["اولار / الار","ular / alar","олар","Есімдік"],["اول","ol","бұл","Есімдік"],["و / هم","wä / häm","және","Шылау"],["برله","birlä","бірге","Шылау"]]},{"c":"2-сынып","w":[["خان / پادشاه","ḫan / pādišāh","патша","Зат есім"],["قوناق","qonaq","қонақ","Зат есім"],["دالو","dalu","иық","Зат есім"],["کونکول","köŋül","жүрек","Зат есім"],["تیل","til","тіл","Зат есім"],["دارو","dārū","дәрі","Зат есім"],["میوه","mewä","жеміс","Зат есім"],["توز","tuz","тұз","Зат есім"],["بال","bal","бал","Зат есім"],["کوزکو","közgü","айна","Зат есім"],["پول / یارماق","pul / yarmaq","ақша","Зат есім"],["ییلیم","yelim","желім","Зат есім"],["سو","su","өзен","Зат есім"],["کول","köl","көл","Зат есім"],["قوم","qum","құм","Зат есім"],["موز","muz","мұз","Зат есім"],["ایلیغ","ılıġ","жылы","Сын есім"],["اول","äwwäl","бұрын","Үстеу"],["یوز","yüz","жүз","Сан есім"],["اول","äwwäl","бірінші","Сан есім"],["خط","ḫat","сызық","Зат есім"],["بزار","bazār","базар","Зат есім"],["يول","yol","жол","Зат есім"],["عالم / اجون","äläm / ajun","әлем","Зат есім"],["ایلباراماق","ılbaramaq","тамақ пісіру","Етістік"],["توتماق","tutmaq","ұстап алу","Етістік"],["اشماق","ašmaq","өрмелеу","Етістік"],["اورکانماک","örgänmäk","үйрену","Етістік"],["اورکاتماک","örgätmäk","үйрету","Етістік"],["ساغینماق","saqınmaq","ойлау","Етістік"],["توختاماق","toxtamaq","тоқтау","Етістік"],["توختاماق / قاراماق","toxtamaq / qaramaq","күту","Етістік"],["کورماک","körmäk","түсіну","Етістік"],["سالماق","salmaq","салу","Етістік"],["سیناماق","sınamaq","тырысу","Етістік"],["کورکوزماک","körgüzmäk","көрсету","Етістік"],["اسراماق","asramaq","жасыру","Етістік"],["توتماق","tutmaq","ұстау","Етістік"],["کیلتورماک","keltürmäk","әкелу","Етістік"],["یاروغ","yaruġ","жарық","Сын есім"],["اوچون","üčün","үшін","Шылау"],["هم","häm","сондай-ақ","Шылау"],["قلای / قانداغ","qalay / qandaġ","қалай","Үстеу"]]}]};
+const LISTS={words:{key:'words',num:'100',name:'ең жиі сөз',desc:'Күнделікті негізгі сөздер: есімдіктер, табиғат, тағам, түстер',title:'Шағатай тіліндегі ең жиі 100 сөз',lead:'Күнделікті негізгі сөздер: есімдіктер, табиғат, тағам, түстер.',read:'ең жиі 100 сөз'},
+ school:{key:'school',num:'1–2 сынып',name:'мектеп сөздігі',desc:'Бала мектепте алғаш үйренетін сөздер, 1–2 сыныптар',title:'Шағатайша мектеп сөздігі, 1–2 сыныптар',lead:'Бала мектепте сынып бойынша үйренетін сөздер.',read:'мектеп сөздері'}};
+const app=document.getElementById('app'),live=document.getElementById('live');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('shg_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('shg_'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('shg_'+k)}catch(e){}}};
+const flat=l=>DATA[l].flatMap(s=>s.w.map(w=>({ar:w[0],tr:w[1],kk:w[2],pos:w[3],cat:s.c})));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// settings
+let S=Object.assign({list:'words',dir:'chg',mode:null,cats:[],count:'all'},store.get('settings',{}));
+let open=false;
+const done=()=>store.get('done',0);
+const mode=()=>S.mode||(done()>0?'type':'choose');
+const save=()=>store.set('settings',S);
+const pool=()=>{const all=flat(S.list);return S.cats.length?all.filter(w=>S.cats.includes(w.cat)):all};
+const bestKey=()=>[S.list,S.dir,mode()].join('-');
+
+// theme
+const th=document.getElementById('theme');
+const setTheme=t=>{if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme};
+setTheme(store.get('theme',null));
+th.addEventListener('click',()=>{const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const n=cur==='dark'?'light':'dark';setTheme(n);store.set('theme',n)});
+
+function home(){
+ const p=pool(),n=S.count==='all'?p.length:Math.min(+S.count,p.length),m=mode();
+ const best=store.get('best',{})[bestKey()];
+ const saved=store.get('quiz',null);
+ const cats=DATA[S.list];
+ const summary=`${m==='choose'?'Төрт нұсқадан таңдау':'Жауапты жазу'} · ${S.cats.length?S.cats.length+' санат':'барлық санаттар'} · ${n===p.length?'барлық '+n+' сұрақ':n+' сұрақ'}${best?` · үздік нәтиже ${best.s}/${best.n}`:''}`;
+ app.className='wrap';
+ app.innerHTML=`
+ <h1><span lang="chg" dir="rtl">چغتای</span></h1>
+ <p class="sub">Шағатай ⇄ қазақ сөздік квизі</p>
+ ${saved?`<div class="resume"><span>Аяқталмаған квиз бар: ${saved.q.length} сұрақтың ${saved.i} сұрағына жауап бердіңіз, ✓ ${saved.score}</span><span style="display:flex;gap:8px"><button class="btn2" data-act="resume">Жалғастыру</button><button class="btn2" data-act="drop">Өшіру</button></span></div>`:''}
+ <p class="note">Шағатай тіліндегі сөз тізімдерін ана тілінде сөйлейтін маман әлі тексерген жоқ. Сөздер Wiktionary-ден алынған.</p>
+ <h2>Сөздер тізімі</h2>
+ <div class="cards">${Object.values(LISTS).map(l=>`<button class="card" data-list="${l.key}" aria-pressed="${S.list===l.key}"><div class="card-t"><b>${l.num}</b>${l.name}</div><div class="card-d">${l.desc}</div></button>`).join('')}</div>
+ <p class="reads">Сөздерді оқу: <a href="#words">${LISTS.words.read}</a> · <a href="#school">${LISTS.school.read}</a></p>
+ <h2>Бағыты</h2>
+ <div class="cards">
+  <button class="card" data-dir="chg" aria-pressed="${S.dir==='chg'}"><div class="card-t"><span class="ar" lang="chg">چغتای</span><span class="arr">→</span>қазақша</div><div class="card-d">Шағатайша сөзді көріп, қазақша мағынасын ${m==='choose'?'таңдаңыз':'жазыңыз'}</div></button>
+  <button class="card" data-dir="kk" aria-pressed="${S.dir==='kk'}"><div class="card-t">қазақша<span class="arr">→</span><span class="ar" lang="chg">چغتای</span></div><div class="card-d">Қазақша сөзді көріп, шағатайшасын ${m==='choose'?'таңдаңыз':'жазыңыз'}</div></button>
+ </div>
+ <div class="summary"><span>${summary}</span><button class="btn2" data-act="custom" aria-expanded="${open}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>${open?'Дайын':'Баптау'}</button></div>
+ ${open?`<div class="custom">
+  <h3>Жауап беру тәсілі</h3>
+  <div class="seg"><button class="chip" data-mode="type" aria-pressed="${m==='type'}">Жауапты жазу</button><button class="chip" data-mode="choose" aria-pressed="${m==='choose'}">Төрт нұсқадан таңдау</button></div>
+  <p class="help">${m==='choose'?'Жеңілірек: сөздерді танып үйренуге арналған. Таңдау режимінің үздік нәтижелері бөлек сақталады.':'Қиынырақ: сөзді есіңізден жазасыз. Шағатайша жауапты араб әрпімен де, латын транслитерациясымен де (мысалы, su, nan) жазуға болады.'}</p>
+  <h3>Санаттар</h3>
+  <div class="seg"><button class="chip" data-cat="" aria-pressed="${!S.cats.length}">Барлығы</button>${cats.map(c=>`<button class="chip" data-cat="${esc(c.c)}" aria-pressed="${S.cats.includes(c.c)}">${esc(c.c)}<small>${c.w.length}</small></button>`).join('')}</div>
+  <h3>Сұрақтар саны</h3>
+  <div class="seg">${['10','20','50'].filter(x=>+x<p.length).map(x=>`<button class="chip" data-count="${x}" aria-pressed="${S.count===x}">${x}</button>`).join('')}<button class="chip" data-count="all" aria-pressed="${S.count==='all'||+S.count>=p.length}">Барлығы (${p.length})</button></div>
+ </div>`:''}
+ <p class="hint">${done()===0?'Сіздің алғашқы шағатай квизіңіз: сөздермен танысу үшін төрт нұсқадан таңдайсыз. Келесі квизде оларды өзіңіз жазасыз.':m==='type'?'Сөздерді жазып үйреніңіз: дұрыс жазылған сөз ғана толық меңгерілген болып саналады.':'Төрт нұсқадан таңдау — сөздермен танысудың оңай жолы.'}</p>
+ <button class="primary" data-act="start">Квизді бастау</button>`;
+}
+
+function listPage(k){
+ const L=LISTS[k],secs=DATA[k],total=secs.reduce((a,s)=>a+s.w.length,0);
+ app.className='wrap';
+ app.innerHTML=`<a class="back" href="#">← Шағатай</a>
+ <h1 class="lt">${L.title}</h1>
+ <p class="sub">${L.lead} ${total} сөз.</p>
+ <nav class="toc" aria-label="Бөлімдер">${secs.map((s,i)=>`<a href="#${k}-${i}" data-jump="${k}-${i}">${esc(s.c)}</a>`).join('')}</nav>
+ <button class="primary" data-act="quiz-list" data-k="${k}">Шағатай сөздерімен өзіңізді тексеріңіз</button>
+ ${secs.map((s,i)=>`<section id="${k}-${i}"><h2>${esc(s.c)}</h2><table class="stack"><thead><tr><th>Шағатайша</th><th>Айтылуы</th><th>Қазақша</th></tr></thead><tbody>${s.w.map(w=>`<tr><td class="w" lang="chg" dir="rtl">${esc(w[0])}</td><td class="t">${esc(w[1])}</td><td>${esc(w[2])}</td></tr>`).join('')}</tbody></table></section>`).join('')}`;
+}
+
+// ---- quiz ----
+let Q=null;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ًͯ-ٰٟـ]/g,'').replace(/ı/g,'i').replace(/sh/g,'s').replace(/ch/g,'c').replace(/gh/g,'g').replace(/kh/g,'x').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/ة/g,'ه').replace(/\(.*?\)/g,'').replace(/[^\p{L}\p{N}]+/gu,'');
+const alts=s=>s.split('/').map(norm).filter(Boolean);
+function correct(q,ans){const a=norm(ans);if(!a)return false;
+ if(Q.dir==='chg')return Q.all.some(w=>w.ar===q.ar&&(alts(w.kk).includes(a)||norm(w.kk)===a));
+ return Q.all.some(w=>w.kk===q.kk&&[...alts(w.ar),...alts(w.tr),norm(w.ar),norm(w.tr)].includes(a))}
+function options(q,list){
+ const ok=c=>c.ar!==q.ar&&c.kk!==q.kk&&norm(c.kk)!==norm(q.kk);
+ const pick=[],seen=new Set([Q.dir==='chg'?q.kk:q.ar]);
+ for(const pass of [c=>c.pos===q.pos&&c.cat===q.cat,c=>c.pos===q.pos,()=>true])
+  for(const c of shuffle(list))if(pick.length<3&&ok(c)&&pass(c)){const key=Q.dir==='chg'?c.kk:c.ar;if(!seen.has(key)){seen.add(key);pick.push(c)}}
+ return shuffle([q,...pick]);
+}
+function start(words,m){
+ const all=flat(S.list);m=m||mode();
+ let q=words||shuffle(pool());if(!words&&S.count!=='all')q=q.slice(0,+S.count);
+ q.forEach(w=>w.o=null);
+ Q={list:S.list,dir:S.dir,mode:m,all,q,i:0,score:0,wrong:[],ans:null};
+ ask();
+}
+function ask(){
+ const q=Q.q[Q.i];Q.ans=null;
+ if(Q.mode==='choose'&&!q.o)q.o=options(q,Q.all);
+ renderQ();
+}
+function renderQ(){
+ const q=Q.q[Q.i],a=Q.ans,n=Q.q.length,chg=Q.dir==='chg';
+ app.className='wrap narrow';
+ const shown=Q.i+(a?1:0);
+ const optHtml=o=>chg?esc(o.kk):`<span><span class="ar" lang="chg" dir="rtl">${esc(o.ar)}</span>${a?`<span class="ot">${esc(o.tr)}</span>`:''}</span>`;
+ app.innerHTML=`<button class="back" data-act="exit">← Сақтап шығу</button>
+ <h1><span lang="chg" dir="rtl">چغتای</span></h1>
+ <p class="sub" style="margin:0">Шағатай ⇄ қазақ сөздік квизі</p>
+ <div class="bar"><span>${Q.i+1} / ${n}</span><div class="track"><div class="fill" style="width:${shown/n*100}%"></div></div><span>✓ ${Q.score}</span></div>
+ <div class="qcard${a?'':' new'}"><div class="tags"><div><span>${esc(q.cat)}</span><span class="pos">${esc(q.pos)}</span></div><div><span>${chg?'Шағатайша → қазақша':'Қазақша → шағатайша'}</span></div></div>
+  ${chg?`<div class="qword" lang="chg" dir="rtl">${esc(q.ar)}</div><div class="qtr">${esc(q.tr)}</div>`:`<div class="qword lt">${esc(q.kk)}</div><div class="qtr">&nbsp;</div>`}
+ </div>
+ ${Q.mode==='choose'?`<div class="opts">${q.o.map((o,i)=>{let c='';if(a){if(o===q)c='ok';else if(a.pick===o)c='bad';else c='dim'}return `<button class="opt ${c}" data-opt="${i}" ${a?'disabled':''}><span class="k">${i+1}</span>${optHtml(o)}</button>`}).join('')}</div>`
+ :`<form class="typ" id="tf"><input id="ti" dir="auto" class="${a?(a.ok?'okk':'badd'):''}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${chg?'Қазақша мағынасын жазыңыз':'Шағатайша жазыңыз: араб әрпімен не латынша'}" ${a?'readonly':''} value="${a?esc(a.text):''}" aria-label="Жауап"><button class="primary" ${a?'type="button" data-act="next"':''}>${a?'Келесі →':'Тексеру'}</button></form>`}
+ ${a?`<div class="fb ${a.ok?'good':'bad'}"><div class="fb-h">${a.ok?'Дұрыс!':a.shown?'Жауабы':'Дәл емес'}</div>
+  <div class="fb-w"><span class="ar" lang="chg" dir="rtl">${esc(q.ar)}</span><span class="t">${esc(q.tr)}</span><span class="m">${esc(q.kk)}</span></div>
+  ${!a.ok&&!a.shown?`<div class="fb-you">Сіздің жауабыңыз: ${esc(a.text)}</div>`:''}
+  <div class="fb-row"><button class="next" data-act="next">${Q.i+1<n?'Келесі →':'Нәтижені көру →'}</button></div></div>`
+ :`<button class="ghost" data-act="show">Жауапты көрсету</button>`}
+ <p class="keys">${Q.mode==='choose'?'<kbd>1</kbd>–<kbd>4</kbd> таңдау · ':''}<kbd>Enter</kbd> ${Q.mode==='choose'?'келесі сөз':'тексеру, келесі сөз'}</p>
+ ${Q.i>0||a?'<button class="ghost" data-act="finish">Осында аяқтау</button>':''}`;
+ if(a)app.querySelector('.next')?.focus();
+ else if(Q.mode==='type')app.querySelector('#ti').focus();
+}
+function answer(ok,text,pick,shown){
+ if(Q.ans)return;const q=Q.q[Q.i];
+ Q.ans={ok,text,pick,shown};
+ if(ok)Q.score++;else Q.wrong.push(q);
+ live.textContent=(ok?'Дұрыс! ':'Дәл емес. Жауабы: ')+q.ar+' ('+q.tr+'), '+q.kk;
+ renderQ();
+}
+function next(){if(!Q.ans)return;Q.i++;if(Q.i>=Q.q.length)finish();else ask()}
+function finish(){
+ const total=Q.q.length;
+ store.del('quiz');store.set('done',done()+1);
+ const key=[Q.list,Q.dir,Q.mode].join('-'),B=store.get('best',{});
+ const pct=total?Math.round(Q.score/total*100):0;
+ let isBest=false;
+ if(total&&(!B[key]||Q.score/total>B[key].s/B[key].n)){B[key]={s:Q.score,n:total};store.set('best',B);isBest=true}
+ const msg=pct===100?'Керемет! Барлық сөзді білесіз.':pct>=80?'Өте жақсы! Аздаған сөзді қайталау қалды.':pct>=50?'Жаман емес. Қателерді қайталап көріңіз.':'Бастау — жартылай жеңіс. Сөздер тізімін оқып, қайта көріңіз.';
+ const W=Q.wrong;
+ app.className='wrap narrow';
+ app.innerHTML=`<a class="back" href="#">← Шағатай</a>
+ <h1 class="lt">Квиз аяқталды</h1><p class="sub">${Q.dir==='chg'?'Шағатайша → қазақша':'Қазақша → шағатайша'} · ${Q.mode==='choose'?'төрт нұсқадан таңдау':'жазу'}</p>
+ <div class="res"><div class="big">${Q.score}<small> / ${total}</small></div><p><b>${pct}%</b> · ${msg}</p>${isBest?'<p style="color:var(--gold-t)">Жаңа үздік нәтиже!</p>':''}
+ <div class="res-acts">${W.length?'<button class="primary inline" data-act="retry-wrong">Қателерді қайталау</button>':''}<button class="${W.length?'btn2':'primary inline'}" data-act="again">Жаңа квиз</button><a class="btn2" href="#">Басты бет</a></div></div>
+ ${W.length?`<h2>Қайталайтын сөздер (${W.length})</h2><table class="stack"><thead><tr><th>Шағатайша</th><th>Айтылуы</th><th>Қазақша</th></tr></thead><tbody>${W.map(w=>`<tr><td class="w" lang="chg" dir="rtl">${esc(w.ar)}</td><td class="t">${esc(w.tr)}</td><td>${esc(w.kk)}</td></tr>`).join('')}</tbody></table>`:''}`;
+ Q.done=true;
+}
+function exitQuiz(){
+ if(Q&&!Q.done){if(Q.ans){Q.i++;Q.ans=null}
+  if(Q.i<Q.q.length)store.set('quiz',{list:Q.list,dir:Q.dir,mode:Q.mode,i:Q.i,score:Q.score,wrong:Q.wrong.map(w=>({ar:w.ar,kk:w.kk})),q:Q.q.map(w=>({ar:w.ar,kk:w.kk}))})}
+ Q=null;if(location.hash)location.hash='';else route();
+}
+function resume(){
+ const s=store.get('quiz',null);if(!s)return;const all=flat(s.list);
+ const find=x=>all.find(w=>w.ar===x.ar&&w.kk===x.kk);
+ const q=s.q.map(find).filter(Boolean);if(!q.length){store.del('quiz');return home()}
+ Q={list:s.list,dir:s.dir,mode:s.mode,all,q,i:Math.min(s.i,q.length-1),score:s.score,wrong:s.wrong.map(find).filter(Boolean),ans:null};
+ store.del('quiz');ask();
+}
+
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button,a[data-jump]');if(!b)return;const d=b.dataset;
+ if(d.jump){e.preventDefault();document.getElementById(d.jump)?.scrollIntoView({behavior:'smooth'});return}
+ if(d.list){S.list=d.list;S.cats=[];save();home()}
+ else if(d.dir){S.dir=d.dir;save();home()}
+ else if(d.mode){S.mode=d.mode;save();home()}
+ else if(d.cat!==undefined){if(!d.cat)S.cats=[];else S.cats=S.cats.includes(d.cat)?S.cats.filter(c=>c!==d.cat):[...S.cats,d.cat];if(S.cats.length===DATA[S.list].length)S.cats=[];save();home()}
+ else if(d.count){S.count=d.count;save();home()}
+ else if(d.opt!==undefined){const q=Q.q[Q.i],o=q.o[+d.opt];answer(o===q,Q.dir==='chg'?o.kk:o.ar,o)}
+ else switch(d.act){
+  case'custom':open=!open;home();break;
+  case'start':store.del('quiz');start();break;
+  case'resume':resume();break;
+  case'drop':store.del('quiz');home();break;
+  case'quiz-list':S.list=d.k;S.cats=[];save();location.hash='';break;
+  case'show':answer(false,'',null,true);break;
+  case'next':next();break;
+  case'finish':if(Q.ans)Q.i++;finishEarly();break;
+  case'exit':exitQuiz();break;
+  case'again':Q=null;home();window.scrollTo(0,0);break;
+  case'retry-wrong':{const w=Q.wrong.slice(),m=Q.mode;S.list=Q.list;S.dir=Q.dir;start(shuffle(w),m);window.scrollTo(0,0);break}
+ }
+});
+function finishEarly(){
+ Q.ans=null;Q.q=Q.q.slice(0,Q.i);
+ if(!Q.q.length){Q=null;return home()}
+ finish();
+}
+app.addEventListener('submit',e=>{e.preventDefault();if(!Q||Q.ans)return;const v=document.getElementById('ti').value;if(!v.trim())return;answer(correct(Q.q[Q.i],v),v.trim(),null)});
+document.addEventListener('keydown',e=>{
+ if(!Q||Q.done||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(Q.mode==='choose'&&!Q.ans&&/^[1-4]$/.test(e.key)){e.preventDefault();app.querySelector(`[data-opt="${+e.key-1}"]`)?.click()}
+ else if(e.key==='Enter'&&Q.ans&&!e.target.closest('button')){e.preventDefault();next()}
+});
+function route(){
+ const h=location.hash.slice(1);
+ if(Q&&!Q.done&&!h){return}
+ Q=null;
+ if(h==='words'||h==='school')listPage(h);
+ else if(/^(words|school)-\d+$/.test(h)){listPage(h.split('-')[0]);document.getElementById(h)?.scrollIntoView()}
+ else home();
+ window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#"]');if(a&&!location.hash){e.preventDefault();if(Q&&!Q.done)return exitQuiz();Q=null;home();window.scrollTo(0,0)}});
+route();
+}
+</script>
+</body>
+</html>
